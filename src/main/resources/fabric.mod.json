@@ -1,0 +1,48 @@
+{
+	"schemaVersion": 1,
+	"id": "listenables_fnaf",
+	"version": "${version}",
+	"name": "Listenable's Five Nights at Freddy's",
+	"description": "Add's content from Five Nights at Freddy's!",
+	"authors": [
+		"Listenable"
+	],
+	"contact": {
+		"sources": "https://github.com/Listenables/listenables_fnaf_mod"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/AUmVQGnG6n"
+			}
+		}
+	},
+	"license": "ARR",
+	"icon": "assets/listenables_fnaf/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"project.listenables.fnaf.ListenableSFiveNightsAtFreddyS"
+		],
+		"client": [
+			"project.listenables.fnaf.client.ListenableSFiveNightsAtFreddySClient"
+		],
+		"fabric-datagen": [
+			"project.listenables.fnaf.ListenableSFiveNightsAtFreddySDataGenerator"
+		]
+	},
+	"mixins": [
+		"listenables_fnaf.mixins.json",
+		{
+			"config": "listenables_fnaf.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": ">=5.6-alpha-1 <5.7"
+	}
+}

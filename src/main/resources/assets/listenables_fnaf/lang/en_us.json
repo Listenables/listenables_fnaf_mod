@@ -1,0 +1,22 @@
+{
+  "item.listenables_fnaf.hand_truck": "Hand Truck",
+  "tab.listenables_fnaf.fnaf_items": "LFNaF : Items",
+  "tab.listenables_fnaf.fnaf_animatronics": "LFNaF : Animatronics",
+
+  "entity.listenables_fnaf.bonnie_the_rabbit": "Bonnie the Rabbit",
+  "item.listenables_fnaf.bonnie_the_rabbit_spawn_egg": "Bonnie the Rabbit Spawn Egg §7(FNaF1)",
+  "entity.listenables_fnaf.chica_the_chicken": "Chica the Chicken",
+  "item.listenables_fnaf.chica_the_chicken_spawn_egg": "Chica the Chicken Spawn Egg §7(FNaF1)",
+  "entity.listenables_fnaf.foxy_the_pirate": "Foxy the Pirate",
+  "item.listenables_fnaf.foxy_the_pirate_spawn_egg": "Foxy the Pirate Spawn Egg §7(FNaF1)",
+  "entity.listenables_fnaf.freddy_fazbear": "Freddy Fazbear",
+  "item.listenables_fnaf.freddy_fazbear_spawn_egg": "Freddy Fazbear Spawn Egg §7(FNaF1)",
+  "entity.listenables_fnaf.golden_freddy": "Golden Freddy",
+  "item.listenables_fnaf.golden_freddy_spawn_egg": "Golden Freddy Spawn Egg §7(FNaF1)",
+
+  "message.listenables_fnaf.hand_truck.night": "§cThe hand truck can only be used during the day.",
+  "message.listenables_fnaf.stage.selected": "Selected %s. Use the hand truck where you want its stage.",
+  "message.listenables_fnaf.stage.select_first": "Select an animatronic first by right-clicking it.",
+  "message.listenables_fnaf.stage.set": "Stage set here.",
+  "message.listenables_fnaf.pack.success": "§aPacked up §9§l%s."
+}

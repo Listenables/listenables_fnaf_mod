@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "listenables_fnaf:item/foxy_the_pirate_spawn_egg"
+  }
+}

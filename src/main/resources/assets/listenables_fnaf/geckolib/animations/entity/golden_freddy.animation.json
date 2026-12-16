@@ -1,0 +1,141 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.golden_freddy.static": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"position": {
+						"vector": [0, -19, 0]
+					}
+				},
+				"pelvis": {
+					"rotation": {
+						"vector": [0, 0, -37.5]
+					},
+					"position": {
+						"vector": [2, 3, 0]
+					}
+				},
+				"upper_right_leg": {
+					"rotation": {
+						"vector": [15.9479, 7.3011, -91.4758]
+					}
+				},
+				"lower_right_leg": {
+					"rotation": {
+						"vector": [0, 0, 85]
+					},
+					"position": {
+						"vector": [-1, 1, 0]
+					}
+				},
+				"right_foot": {
+					"rotation": {
+						"vector": [0, -2.5, 25]
+					}
+				},
+				"upper_left_leg": {
+					"rotation": {
+						"vector": [-9.0794, -4.2086, -97.1656]
+					}
+				},
+				"lower_left_leg": {
+					"rotation": {
+						"vector": [0, 0, 87.5]
+					}
+				},
+				"left_foot": {
+					"rotation": {
+						"vector": [0, 2.5, 20]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, 0, 17.5]
+					},
+					"position": {
+						"vector": [2, -1, 0]
+					}
+				},
+				"torso": {
+					"rotation": {
+						"vector": [0, 0, -15]
+					}
+				},
+				"upper_right_arm": {
+					"rotation": {
+						"vector": [-78.0225, -5.2482, 11.3607]
+					},
+					"position": {
+						"vector": [0, -1, 1]
+					}
+				},
+				"lower_right_arm": {
+					"rotation": {
+						"vector": [6.3709, 44.5347, -0.5718]
+					}
+				},
+				"right_hand": {
+					"rotation": {
+						"vector": [18.2582, 11.1729, 80.625]
+					}
+				},
+				"upper_left_arm": {
+					"rotation": {
+						"vector": [75, 0, 0]
+					},
+					"position": {
+						"vector": [0, -1, -1]
+					}
+				},
+				"lower_left_arm": {
+					"rotation": {
+						"vector": [5, -27.5, 0]
+					}
+				},
+				"left_hand": {
+					"rotation": {
+						"vector": [15, 0, 97.5]
+					}
+				},
+				"upper_head": {
+					"rotation": {
+						"vector": [0, 0, -32.5]
+					},
+					"position": {
+						"vector": [0, 1, 0]
+					}
+				},
+				"right_pupil": {
+					"position": {
+						"vector": [-1, 0, 0.5]
+					}
+				},
+				"left_pupil": {
+					"position": {
+						"vector": [-1, 0, -0.5]
+					}
+				},
+				"right_ear": {
+					"rotation": {
+						"vector": [15, 0, 0]
+					}
+				},
+				"left_ear": {
+					"rotation": {
+						"vector": [-15, 0, 0]
+					}
+				},
+				"left_hand_accessory": {
+					"rotation": {
+						"vector": [-12.5, 0, -95]
+					},
+					"position": {
+						"vector": [-2, -3, 0]
+					}
+				}
+			}
+		}
+	}
+}

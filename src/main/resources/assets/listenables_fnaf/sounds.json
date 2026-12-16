@@ -1,0 +1,80 @@
+{
+  "listenables.animatronic.groan": {
+    "sounds": [
+      "listenables_fnaf:shared/groan1",
+      "listenables_fnaf:shared/groan2",
+      "listenables_fnaf:shared/groan3"
+    ]
+  },
+  "listenables.animatronic.step": {
+    "sounds": [
+      {
+        "name": "listenables_fnaf:shared/steps1",
+        "volume": 0.25
+      }
+    ]
+  },
+  "listenables.animatronic.jumpscare1": {
+    "sounds": [
+      "listenables_fnaf:shared/jumpscare1"
+    ]
+  },
+  "listenables.golden_freddy.jumpscare": {
+    "sounds": [
+      "listenables_fnaf:golden_freddy/jumpscare"
+    ]
+  },
+  "listenables.golden_freddy.voices": {
+    "sounds": [
+      "listenables_fnaf:golden_freddy/voice"
+    ]
+  },
+  "listenables.animatronic.notice": {
+    "sounds": [
+      "listenables_fnaf:shared/found"
+    ]
+  },
+  "listenables.freddy_fazbear.laugh": {
+    "sounds": [
+      "listenables_fnaf:freddy_fazbear/laugh1",
+      "listenables_fnaf:freddy_fazbear/laugh2"
+    ]
+  },
+  "listenables.freddy_fazbear.music_box": {
+    "sounds": [
+      "listenables_fnaf:freddy_fazbear/music_box"
+    ]
+  },
+  "listenables.foxy_the_pirate.hum": {
+    "sounds": [
+      "listenables_fnaf:foxy/pirate_song"
+    ]
+  },
+  "listenables.foxy_the_pirate.run": {
+    "sounds": [
+      "listenables_fnaf:foxy/run"
+    ]
+  },
+  "listenables.animatronic.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.vault.break",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "listenables.golden_freddy.laugh": {
+    "sounds": [{
+      "name": "listenables_fnaf:freddy_fazbear/laugh1",
+      "pitch": 3,
+      "volume": 0.9
+    },
+      {
+      "name": "listenables_fnaf:freddy_fazbear/laugh2",
+      "pitch": 3,
+      "volume": 0.9
+    }
+    ]
+  }
+}
