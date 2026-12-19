@@ -30,7 +30,7 @@ All rights reserved unless explicitly stated otherwise. Please don't re-upload o
 AI tools were used to help write the mod's code. All assets (models, textures, and animations) are made by humans: myself and project contributors.
 
 ## Bedrock Version
-An existing Bedrock port is already available, so additional Bedrock ports aren't permitted. It may not match this Java mod exactly. Development starts on Bedrock and is then brought to Java, so models and features are designed to stay as close as possible across both, within Java's limitations.
+An existing [Bedrock port](https://github.com/Listenables/listenables_fnaf_addon) is already available, so additional Bedrock ports aren't permitted. It may not match this Java mod exactly. Development starts on Bedrock and is then brought to Java, so models and features are designed to stay as close as possible across both, within Java's limitations.
 
 ## Host It With Friends
 
