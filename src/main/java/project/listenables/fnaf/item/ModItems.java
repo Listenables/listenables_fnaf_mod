@@ -27,27 +27,27 @@ public class ModItems {
     public static final Item BONNIETHERABBIT_SPAWNEGG =
             registerItem("bonnie_the_rabbit_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.BONNIETHERABBIT)
+                            properties.spawnEgg(ModEntities.BONNIETHERABBIT)
                     ));
     public static final Item CHICATHECHICKEN_SPAWNEGG =
             registerItem("chica_the_chicken_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.CHICATHECHICKEN)
+                            properties.spawnEgg(ModEntities.CHICATHECHICKEN)
                     ));
     public static final Item FOXYTHEPIRATE_SPAWNEGG =
             registerItem("foxy_the_pirate_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.FOXYTHEPIRATE)
+                            properties.spawnEgg(ModEntities.FOXYTHEPIRATE)
                     ));
     public static final Item FREDDYFAZBEAR_SPAWNEGG =
             registerItem("freddy_fazbear_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.FREDDYFAZBEAR)
+                            properties.spawnEgg(ModEntities.FREDDYFAZBEAR)
                     ));
     public static final Item GOLDENFREDDY_SPAWNEGG =
             registerItem("golden_freddy_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.GOLDENFREDDY)
+                            properties.spawnEgg(ModEntities.GOLDENFREDDY)
                     ));
 
     public  static void registerModItems() {

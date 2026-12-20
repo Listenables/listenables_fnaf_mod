@@ -569,7 +569,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         this.goalSelector.addGoal(2, new GoToStageGoal(this));
 
         // Night: chase and attack
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, getChaseSpeedMultiplier(), false, 20) {
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, getChaseSpeedMultiplier(), false) {
             @Override
             public boolean canUse() {
                 return isRoaming() && super.canUse();
