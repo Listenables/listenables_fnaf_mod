@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -349,7 +350,16 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         updateAmbientSound();
         checkStageDisplacement();
         checkStageArrival();
+        checkStuckGoingToStage();
         lockStagePosition();
+    }
+
+    @Override
+    public void push(Entity other) {
+        if (other instanceof AnimatronicEntity && getAnimatronicState() == AnimatronicState.TO_STAGE) {
+            return;
+        }
+        super.push(other);
     }
 
     private void updateDayNightState() {
@@ -498,6 +508,57 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         chaseSoundCooldown = getChaseSoundInterval();
     }
 
+    private static final int STUCK_CHECK_INTERVAL = 40;          // every 2 s
+    private static final double STUCK_MIN_PROGRESS = 0.75;       // blocks closer per check
+    private static final int STUCK_CHECKS_BEFORE_TELEPORT = 5;   // about 10 s with no progress
+    private static final int TO_STAGE_TIMEOUT = 20 * 90;         // hard cap: 90 s
+
+    private int toStageTicks = 0;
+    private int stuckChecks = 0;
+    private double lastStageDistance = Double.MAX_VALUE;
+
+    private void checkStuckGoingToStage() {
+        if (getAnimatronicState() != AnimatronicState.TO_STAGE
+                || !hasStageInThisDimension()
+                || !level().hasChunkAt(BlockPos.containing(stagePosition))) {
+            resetStuckTracking();
+            return;
+        }
+
+        toStageTicks++;
+        if (toStageTicks >= TO_STAGE_TIMEOUT) {
+            teleportToStage();
+            return;
+        }
+        if (toStageTicks % STUCK_CHECK_INTERVAL != 0) {
+            return;
+        }
+
+        double distance = position().distanceTo(stagePosition);
+        if (lastStageDistance - distance < STUCK_MIN_PROGRESS) {
+            stuckChecks++;
+        } else {
+            stuckChecks = 0;
+        }
+        lastStageDistance = distance;
+
+        if (stuckChecks >= STUCK_CHECKS_BEFORE_TELEPORT) {
+            teleportToStage();
+        }
+    }
+
+    private void teleportToStage() {
+        snapToStage();
+        arrivedAtStage();
+        resetStuckTracking();
+    }
+
+    private void resetStuckTracking() {
+        toStageTicks = 0;
+        stuckChecks = 0;
+        lastStageDistance = Double.MAX_VALUE;
+    }
+
     @Override
     protected void registerGoals() {
         super.registerGoals();
@@ -540,7 +601,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
                 Player.class,
                 20,
                 true,
-                false,
+                true,
                 (entity, level) -> entity instanceof Player player
                         && !player.isCreative()
                         && !player.isSpectator()
@@ -555,6 +616,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
                 return isRoaming() && super.canContinueToUse();
             }
         });
+
     }
 
     // ------------------------------------------------------------------

@@ -1,3 +1,4 @@
+// AI USED
 package project.listenables.fnaf.entity.animatronic.goal;
 
 import java.util.EnumSet;
