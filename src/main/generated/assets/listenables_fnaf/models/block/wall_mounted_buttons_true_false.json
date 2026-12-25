@@ -1,0 +1,196 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            6,
+            10,
+            0,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            1,
+            10
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            6,
+            1,
+            0,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            5,
+            0,
+            6,
+            10
+          ]
+        }
+      },
+      "from": [
+        5,
+        3,
+        15
+      ],
+      "to": [
+        11,
+        13,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            11,
+            9,
+            7,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            7,
+            5,
+            8,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            7,
+            5,
+            11,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            11,
+            6,
+            7,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            10,
+            5,
+            11,
+            9
+          ]
+        }
+      },
+      "from": [
+        6.25,
+        8,
+        14
+      ],
+      "to": [
+        9.75,
+        11.5,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            11,
+            4,
+            7,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            7,
+            0,
+            8,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            7,
+            0,
+            11,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            11,
+            1,
+            7,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            10,
+            0,
+            11,
+            4
+          ]
+        }
+      },
+      "from": [
+        6.25,
+        4,
+        14.5
+      ],
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "to": [
+        9.75,
+        7.5,
+        15.5
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/wall_mounted_buttons",
+    "particle": "listenables_fnaf:block/wall_mounted_buttons"
+  }
+}

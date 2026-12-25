@@ -12,5 +12,6 @@ public class GoldenFreddyRenderer<R extends LivingEntityRenderState & GeoRenderS
 
     public GoldenFreddyRenderer(EntityRendererProvider.Context context) {
         super(context, new GoldenFreddyModel());
+        withRenderLayer(new AnimatronicEyesLayer<>(this));
     }
 }

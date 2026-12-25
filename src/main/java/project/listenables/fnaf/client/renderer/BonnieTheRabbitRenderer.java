@@ -15,5 +15,6 @@ public class BonnieTheRabbitRenderer<R extends LivingEntityRenderState & GeoRend
 
     public BonnieTheRabbitRenderer(EntityRendererProvider.Context context) {
         super(context, new BonnieTheRabbitModel());
+        withRenderLayer(new AnimatronicEyesLayer<>(this));
     }
 }

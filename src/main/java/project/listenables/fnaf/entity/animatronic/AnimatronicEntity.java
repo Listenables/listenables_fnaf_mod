@@ -9,13 +9,22 @@ import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,10 +44,11 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
+import project.listenables.fnaf.ListenableSFiveNightsAtFreddyS;
+import project.listenables.fnaf.WorldSettings;
 import project.listenables.fnaf.entity.animatronic.goal.GoToStageGoal;
 import project.listenables.fnaf.entity.animatronic.goal.RoamGoal;
-
-import java.util.List;
+import project.listenables.fnaf.sound.ModSounds;
 
 /**
  * Shared behavior for every animatronic: day/night state machine, stage
@@ -55,6 +65,8 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
+    private static final EntityDataAccessor<Boolean> DATA_STATIC_STAGE =
+            SynchedEntityData.defineId(AnimatronicEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_STATE =
             SynchedEntityData.defineId(AnimatronicEntity.class, EntityDataSerializers.INT);
 
@@ -63,6 +75,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         super.defineSynchedData(builder);
         builder.define(DATA_STATE, AnimatronicState.TO_STAGE.ordinal());
         builder.define(DATA_CHASING, false);
+        builder.define(DATA_STATIC_STAGE, isStaticProp());
     }
 
     public AnimatronicState getAnimatronicState() {
@@ -70,6 +83,11 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     }
 
     public void setAnimatronicState(AnimatronicState state) {
+        if (!level().isClientSide() && getAnimatronicState() != state && WorldSettings.Option.DEBUG.enabled(level())) {
+            ListenableSFiveNightsAtFreddyS.LOGGER.info("{} -> {}", getName().getString(), state);
+            ((ServerLevel) level()).players()
+                    .forEach(p -> p.sendSystemMessage(Component.literal(getName().getString() + " -> " + state)));
+        }
         this.entityData.set(DATA_STATE, state.ordinal());
     }
 
@@ -98,16 +116,18 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 //    protected SoundEvent getNightIdleSound() { return null; }
 
     /** Played when this animatronic first spots a player. Return null for none. */
-    protected SoundEvent getNoticeSound() { return null; }
+    protected SoundEvent getNoticeSound() { return isStaticProp() ? null : ModSounds.FOUND; }
 
     protected float getSoundPitch() { return 1.0f; }
 
     private static final int AMBIENT_MIN_TICKS = 15 * 20;
     private static final int AMBIENT_MAX_TICKS = 35 * 20;
+    private static final double NOTICE_RANGE = 10.0;
+    private boolean noticePending;
     private static final int NOTICE_COOLDOWN_TICKS = 8 * 20;
 
     private int ambientSoundCooldown = 0;
-    private int lastNoticeTick = -NOTICE_COOLDOWN_TICKS;
+    private final Map<UUID, Integer> notices = new HashMap<>();
 
     public record WeightedSound(@Nullable SoundEvent sound, int weight) {
         public static WeightedSound of(SoundEvent sound, int weight) {
@@ -145,7 +165,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     }
 
     private void updateAmbientSound() {
-        boolean canPlay = !level().isBrightOutside()
+        boolean canPlay = WorldSettings.night(level()) && WorldSettings.Option.AMBIENT.enabled(level())
                 && getAnimatronicState() != AnimatronicState.TO_STAGE
                 && !getNightIdleSounds().isEmpty();
 
@@ -194,17 +214,66 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
     @Override
     public void setTarget(@Nullable LivingEntity target) {
-        boolean hadTarget = getTarget() != null;
+        LivingEntity previous = getTarget();
         super.setTarget(target);
-
-        SoundEvent sound = getNoticeSound();
-        if (sound != null && target != null && !hadTarget
-                && tickCount - lastNoticeTick >= NOTICE_COOLDOWN_TICKS) {
-            lastNoticeTick = tickCount;
-            playSound(sound, 1.0f, getSoundPitch());
-        }
+        if (previous == getTarget()) return;
+        noticePending = isRoaming() && getTarget() instanceof ServerPlayer;
+        updateNoticeSound();
     }
 
+    private void updateNoticeSound() {
+        if (!noticePending) return;
+        if (!(getTarget() instanceof ServerPlayer player) || !player.isAlive()
+                || player.level() != level() || player.isCreative() || player.isSpectator()
+                || !isRoaming() || !WorldSettings.Option.NOTICE.enabled(level())
+                || !WorldSettings.Option.ROAM.enabled(level())) {
+            noticePending = false;
+            return;
+        }
+        if (distanceToSqr(player) > NOTICE_RANGE * NOTICE_RANGE) return;
+
+        // Consume this acquisition once, even if the cooldown suppresses playback.
+        noticePending = false;
+        SoundEvent sound = getNoticeSound();
+        if (sound == null) return;
+        notices.values().removeIf(expiry -> expiry <= tickCount);
+        if (notices.putIfAbsent(player.getUUID(), tickCount + NOTICE_COOLDOWN_TICKS) != null) return;
+        player.connection.send(new ClientboundSoundPacket(
+                BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound),
+                getSoundSource(), getX(), getY(), getZ(), 1, 1, random.nextLong()));
+    }
+
+    // Use the entity footprint so partial blocks (including slabs) retain their actual height.
+    private @Nullable Vec3 floorBelow(Vec3 pos) {
+        var box = getBoundingBox().move(pos.subtract(position()));
+        if (Entity.collideBoundingBox(this, new Vec3(0, -0.01, 0), box, level(), List.of()).y == 0) return pos;
+        double drop = level().getMinY() - 1.0 - pos.y;
+        if (drop >= 0) return null;
+        double dy = Entity.collideBoundingBox(this, new Vec3(0, drop, 0), box, level(), List.of()).y;
+        return dy == drop ? null : pos.add(0, dy, 0);
+    }
+
+    private static Vec3 stageCenter(Vec3 pos) {
+        return new Vec3(Math.floor(pos.x) + 0.5, pos.y, Math.floor(pos.z) + 0.5);
+    }
+
+    public void faceEggUser(Player player) {
+        double dx = player.getX() - getX();
+        double dz = player.getZ() - getZ();
+        float yaw = dx * dx + dz * dz < 1.0e-6 ? player.getYRot() + 180.0f
+                : (float) Math.toDegrees(Math.atan2(-dx, dz));
+        stageYaw = Math.round(yaw / 45.0f) * 45.0f;
+        faceStageYaw();
+    }
+
+    public boolean relocateStage(Player player) {
+        Vec3 floor = floorBelow(stageCenter(player.position()));
+        if (floor == null) return false;
+        setTarget(null);
+        setStage(floor, player.level().dimension(), player.getYRot());
+        teleportToStage();
+        return true;
+    }
     private Vec3 stagePosition;
     private ResourceKey<Level> stageDimension;
     private float stageYaw;
@@ -213,6 +282,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
     protected AnimatronicEntity(EntityType<? extends AnimatronicEntity> entityType, Level level) {
         super(entityType, level);
+        setPersistenceRequired();
     }
 
     // ------------------------------------------------------------------
@@ -238,6 +308,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
 
     public void becomeDay() {
+        setTarget(null);
         setAnimatronicState(AnimatronicState.TO_STAGE);
     }
 
@@ -283,7 +354,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
     /** Sets a new stage: block center, snapped to 45 degree facing (for the hand truck item). */
     public void setStage(Vec3 pos, ResourceKey<Level> dimension, float yaw) {
-        this.stagePosition = new Vec3(Math.floor(pos.x) + 0.5, pos.y, Math.floor(pos.z) + 0.5);
+        this.stagePosition = stageCenter(pos);
         this.stageDimension = dimension;
         this.stageYaw = Math.round(yaw / 45.0f) * 45.0f;
         // Heading to the new stage rather than being locked to the old one
@@ -331,13 +402,29 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         }
 
         if (stagePosition == null) {
+            if (!onGround()) return;
             setStage(position(), level().dimension(), getYRot());
+        }
+
+        // Repair a floating saved stage or a removed floor before the position lock runs.
+        if (hasStageInThisDimension() && !isRoaming() && (!onGround() || tickCount % 20 == 0)
+                && level().hasChunkAt(BlockPos.containing(stagePosition))) {
+            Vec3 floor = floorBelow(stagePosition);
+            if (floor == null) {
+                stagePosition = null;
+                return;
+            }
+            if (floor.y < stagePosition.y) {
+                stagePosition = floor;
+                if (getAnimatronicState() == AnimatronicState.ON_STAGE) snapToStage();
+            }
         }
 
         if (isStaticProp()) {
             if (getAnimatronicState() != AnimatronicState.ON_STAGE) {
                 arrivedAtStage();
             }
+            updateAmbientSound();
             lockStagePosition(); // holds position and facing every tick
             return;
         }
@@ -347,6 +434,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
         updateChaseSound();
         updateDayNightState();
+        updateNoticeSound();
         updateAmbientSound();
         checkStageDisplacement();
         checkStageArrival();
@@ -368,7 +456,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         }
         stateCheckCooldown = STATE_CHECK_INTERVAL;
 
-        boolean isDay = level().isBrightOutside();
+        boolean isDay = !WorldSettings.night(level()) || !WorldSettings.Option.ROAM.enabled(level());
 
         if (!isDay && getAnimatronicState() != AnimatronicState.ROAM) {
             becomeNight();
@@ -427,6 +515,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        output.putBoolean("StaticStage", isStaticStage());
 
         output.putString("AnimatronicState", getAnimatronicState().name());
 
@@ -442,6 +531,9 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
+        // Vanilla restores PersistenceRequired from disk, including false in older saves.
+        setPersistenceRequired();
+        entityData.set(DATA_STATIC_STAGE, input.getBooleanOr("StaticStage", isStaticProp()));
 
         try {
             setAnimatronicState(AnimatronicState.valueOf(
@@ -511,7 +603,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     private static final int STUCK_CHECK_INTERVAL = 40;          // every 2 s
     private static final double STUCK_MIN_PROGRESS = 0.75;       // blocks closer per check
     private static final int STUCK_CHECKS_BEFORE_TELEPORT = 5;   // about 10 s with no progress
-    private static final int TO_STAGE_TIMEOUT = 20 * 90;         // hard cap: 90 s
+    private static final int TO_STAGE_TIMEOUT = 20 * 45;         // Bedrock fallback after 45 seconds
 
     private int toStageTicks = 0;
     private int stuckChecks = 0;
@@ -628,17 +720,23 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         controllers.add(new AnimationController<>(this::animationHandler));
     }
 
-    // Allow for animatronics to declare it has no other animations besides static.
-    protected boolean HasAnimations() { return true; }
+    // This pose preference never changes movement goals or roaming eligibility.
+    public boolean isStaticStage() { return entityData.get(DATA_STATIC_STAGE); }
+
+    public void toggleStagePose() { entityData.set(DATA_STATIC_STAGE, !isStaticStage()); }
+
+    protected String stageAnimation() { return ".stage"; }
+
+    public boolean hasStageAnimation() { return true; }
 
     private PlayState animationHandler(AnimationTest<AnimatronicEntity> state) {
         String base = "animation." + animationName();
 
         // Fallback in case an animatronic has no animations besides a static pose.
-        if (!HasAnimations()) return state.setAndContinue(RawAnimation.begin().thenLoop(base + ".static"));
+        if (!hasStageAnimation()) return state.setAndContinue(RawAnimation.begin().thenLoop(base + ".static"));
 
         if (getAnimatronicState() == AnimatronicState.ON_STAGE) {
-            return state.setAndContinue(RawAnimation.begin().thenLoop(base + ".stage"));
+            return state.setAndContinue(RawAnimation.begin().thenLoop(base + (isStaticStage() ? ".static" : stageAnimation())));
         }
 
         if (isChasing() && hasChaseAnimation() && state.isMoving()) {

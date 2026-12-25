@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,lit=false,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_false",
+      "y": 90
+    },
+    "facing=east,lit=false,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_true",
+      "y": 90
+    },
+    "facing=east,lit=true,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_false",
+      "y": 90
+    },
+    "facing=east,lit=true,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_true",
+      "y": 90
+    },
+    "facing=north,lit=false,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_false"
+    },
+    "facing=north,lit=false,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_true"
+    },
+    "facing=north,lit=true,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_false"
+    },
+    "facing=north,lit=true,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_true"
+    },
+    "facing=south,lit=false,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_false",
+      "y": 180
+    },
+    "facing=south,lit=false,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_true",
+      "y": 180
+    },
+    "facing=south,lit=true,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_false",
+      "y": 180
+    },
+    "facing=south,lit=true,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_true",
+      "y": 180
+    },
+    "facing=west,lit=false,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_false",
+      "y": 270
+    },
+    "facing=west,lit=false,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_false_true",
+      "y": 270
+    },
+    "facing=west,lit=true,powered=false": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_false",
+      "y": 270
+    },
+    "facing=west,lit=true,powered=true": {
+      "model": "listenables_fnaf:block/wall_mounted_buttons_true_true",
+      "y": 270
+    }
+  }
+}

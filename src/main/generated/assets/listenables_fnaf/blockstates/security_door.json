@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=east,section=0,open=false": {
+      "model": "listenables_fnaf:block/security_door_bottom",
+      "y": 90
+    },
+    "facing=east,section=0,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty",
+      "y": 90
+    },
+    "facing=east,section=1,open=false": {
+      "model": "listenables_fnaf:block/security_door_middle",
+      "y": 90
+    },
+    "facing=east,section=1,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty",
+      "y": 90
+    },
+    "facing=east,section=2,open=false": {
+      "model": "listenables_fnaf:block/security_door_top",
+      "y": 90
+    },
+    "facing=east,section=2,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened",
+      "y": 90
+    },
+    "facing=north,section=0,open=false": {
+      "model": "listenables_fnaf:block/security_door_bottom"
+    },
+    "facing=north,section=0,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty"
+    },
+    "facing=north,section=1,open=false": {
+      "model": "listenables_fnaf:block/security_door_middle"
+    },
+    "facing=north,section=1,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty"
+    },
+    "facing=north,section=2,open=false": {
+      "model": "listenables_fnaf:block/security_door_top"
+    },
+    "facing=north,section=2,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened"
+    },
+    "facing=south,section=0,open=false": {
+      "model": "listenables_fnaf:block/security_door_bottom",
+      "y": 180
+    },
+    "facing=south,section=0,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty",
+      "y": 180
+    },
+    "facing=south,section=1,open=false": {
+      "model": "listenables_fnaf:block/security_door_middle",
+      "y": 180
+    },
+    "facing=south,section=1,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty",
+      "y": 180
+    },
+    "facing=south,section=2,open=false": {
+      "model": "listenables_fnaf:block/security_door_top",
+      "y": 180
+    },
+    "facing=south,section=2,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened",
+      "y": 180
+    },
+    "facing=west,section=0,open=false": {
+      "model": "listenables_fnaf:block/security_door_bottom",
+      "y": 270
+    },
+    "facing=west,section=0,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty",
+      "y": 270
+    },
+    "facing=west,section=1,open=false": {
+      "model": "listenables_fnaf:block/security_door_middle",
+      "y": 270
+    },
+    "facing=west,section=1,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened_empty",
+      "y": 270
+    },
+    "facing=west,section=2,open=false": {
+      "model": "listenables_fnaf:block/security_door_top",
+      "y": 270
+    },
+    "facing=west,section=2,open=true": {
+      "model": "listenables_fnaf:block/security_door_opened",
+      "y": 270
+    }
+  }
+}

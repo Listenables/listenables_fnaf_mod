@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "listenables_fnaf:block/tiled_floor_orange"
+  }
+}

@@ -15,5 +15,6 @@ public class ChicaTheChickenRenderer<R extends LivingEntityRenderState & GeoRend
 
     public ChicaTheChickenRenderer(EntityRendererProvider.Context context) {
         super(context, new ChicaTheChickenModel());
+        withRenderLayer(new AnimatronicEyesLayer<>(this));
     }
 }

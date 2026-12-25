@@ -1,0 +1,7 @@
+{
+  "elements": [],
+  "textures": {
+    "all": "listenables_fnaf:block/security_door",
+    "particle": "listenables_fnaf:block/security_door"
+  }
+}

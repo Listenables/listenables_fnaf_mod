@@ -2,19 +2,20 @@
 
 [![Discord](https://img.shields.io/discord/1136071846656213064?logo=discord&label=Discord&color=5865F2)](https://discord.gg/AUmVQGnG6n)
 
-Bring the animatronics of Five Nights at Freddy's into Minecraft. By day they stay on their stages. By night they leave them and roam.
+Bring the animatronics of Five Nights at Freddy's into Minecraft. By day they stay on their stages. By night, they leave them and roam.
 
 <img src="screenshots/1.png" alt="Roleplay Focused" width="1000">
 
 ## Features
-- **FNaF 1 animatronics:** Freddy Fazbear, Bonnie, Chica, Foxy, and Golden Freddy
-- Day/night behavior: animatronics return to their stage at dawn and roam, chase, and attack at night
-- **Hand Truck:** pick up animatronics and move their stage during the day
-- Custom models, textures, and animations.
+- Freddy, Bonnie, Chica, Foxy, Golden Freddy, Withered Freddy, Withered Bonnie, and more!
+- Animatronics that roam at night and return to the stage at morning
+- A Hand Truck for moving and packing up animatronics
+- Pizzeria walls, tiles, kitchen doors, and working security doors with wall buttons
+- Custom models, textures, and animations
 
 ## Requirements
-- Minecraft Java Edition 26.4
-- [Fabric Loader](https://fabricmc.net/) and [Fabric API](https://modrinth.com/mod/fabric-api)
+- Minecraft Java Edition 26.4.x
+- [Fabric API](https://modrinth.com/mod/fabric-api)
 - [GeckoLib](https://modrinth.com/mod/geckolib)
 
 ## Disclaimer
