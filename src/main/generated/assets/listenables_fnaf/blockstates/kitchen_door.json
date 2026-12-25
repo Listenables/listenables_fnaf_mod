@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=east,section=0,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed",
+      "y": 90
+    },
+    "facing=east,section=0,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed_right",
+      "y": 90
+    },
+    "facing=east,section=0,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open",
+      "y": 180
+    },
+    "facing=east,section=0,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open_right"
+    },
+    "facing=east,section=1,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed",
+      "y": 90
+    },
+    "facing=east,section=1,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed_right",
+      "y": 90
+    },
+    "facing=east,section=1,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open",
+      "y": 180
+    },
+    "facing=east,section=1,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open_right"
+    },
+    "facing=east,section=2,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed",
+      "y": 90
+    },
+    "facing=east,section=2,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed_right",
+      "y": 90
+    },
+    "facing=east,section=2,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open",
+      "y": 180
+    },
+    "facing=east,section=2,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open_right"
+    },
+    "facing=north,section=0,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed"
+    },
+    "facing=north,section=0,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed_right"
+    },
+    "facing=north,section=0,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open",
+      "y": 90
+    },
+    "facing=north,section=0,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open_right",
+      "y": 270
+    },
+    "facing=north,section=1,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed"
+    },
+    "facing=north,section=1,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed_right"
+    },
+    "facing=north,section=1,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open",
+      "y": 90
+    },
+    "facing=north,section=1,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open_right",
+      "y": 270
+    },
+    "facing=north,section=2,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed"
+    },
+    "facing=north,section=2,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed_right"
+    },
+    "facing=north,section=2,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open",
+      "y": 90
+    },
+    "facing=north,section=2,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open_right",
+      "y": 270
+    },
+    "facing=south,section=0,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed",
+      "y": 180
+    },
+    "facing=south,section=0,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed_right",
+      "y": 180
+    },
+    "facing=south,section=0,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open",
+      "y": 270
+    },
+    "facing=south,section=0,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open_right",
+      "y": 90
+    },
+    "facing=south,section=1,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed",
+      "y": 180
+    },
+    "facing=south,section=1,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed_right",
+      "y": 180
+    },
+    "facing=south,section=1,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open",
+      "y": 270
+    },
+    "facing=south,section=1,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open_right",
+      "y": 90
+    },
+    "facing=south,section=2,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed",
+      "y": 180
+    },
+    "facing=south,section=2,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed_right",
+      "y": 180
+    },
+    "facing=south,section=2,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open",
+      "y": 270
+    },
+    "facing=south,section=2,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open_right",
+      "y": 90
+    },
+    "facing=west,section=0,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed",
+      "y": 270
+    },
+    "facing=west,section=0,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_closed_right",
+      "y": 270
+    },
+    "facing=west,section=0,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open"
+    },
+    "facing=west,section=0,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_bottom_open_right",
+      "y": 180
+    },
+    "facing=west,section=1,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed",
+      "y": 270
+    },
+    "facing=west,section=1,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_closed_right",
+      "y": 270
+    },
+    "facing=west,section=1,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open"
+    },
+    "facing=west,section=1,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_middle_open_right",
+      "y": 180
+    },
+    "facing=west,section=2,open=false,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed",
+      "y": 270
+    },
+    "facing=west,section=2,open=false,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_closed_right",
+      "y": 270
+    },
+    "facing=west,section=2,open=true,right=false": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open"
+    },
+    "facing=west,section=2,open=true,right=true": {
+      "model": "listenables_fnaf:block/kitchen_door_top_open_right",
+      "y": 180
+    }
+  }
+}

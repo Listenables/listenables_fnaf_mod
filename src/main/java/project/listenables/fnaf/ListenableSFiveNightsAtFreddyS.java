@@ -11,9 +11,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import project.listenables.fnaf.block.ModBlocks;
 import project.listenables.fnaf.entity.ModEntities;
 import project.listenables.fnaf.entity.animatronic.AnimatronicEntity;
 import project.listenables.fnaf.item.ModItems;
+import project.listenables.fnaf.item.custom.HandTruckItem;
 import project.listenables.fnaf.sound.ModSounds;
 import project.listenables.fnaf.tabs.ModCreativeModeTabs;
 
@@ -24,6 +26,9 @@ public class ListenableSFiveNightsAtFreddyS implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
+		ModBlocks.initialize();
+        HandTruckItem.registerCommand();
+        WorldSettings.initialize();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 
 		ModEntities.initialize();
@@ -34,11 +39,15 @@ public class ListenableSFiveNightsAtFreddyS implements ModInitializer {
 			if (level.isClientSide() || !(entity instanceof AnimatronicEntity)) {
 				return InteractionResult.PASS;
 			}
-			if (!player.getItemInHand(hand).is(ModItems.HAND_TRUCK) || !level.isBrightOutside()) {
+			if (!player.getItemInHand(hand).is(ModItems.HAND_TRUCK)) {
 				return InteractionResult.PASS;
 			}
 
-			Identifier typeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+			if (!WorldSettings.allowTruck(level)) {
+                player.sendSystemMessage(Component.translatable("message.listenables_fnaf.hand_truck.night"));
+                return InteractionResult.FAIL;
+            }
+            Identifier typeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
 			Item egg = BuiltInRegistries.ITEM.getValue(
 					Identifier.fromNamespaceAndPath(typeId.getNamespace(), typeId.getPath() + "_spawn_egg"));
 

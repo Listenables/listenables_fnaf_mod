@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "listenables_fnaf:item/wall_mounted_buttons"
+  }
+}

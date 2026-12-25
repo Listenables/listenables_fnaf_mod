@@ -1,33 +1,61 @@
 package project.listenables.fnaf.item;
 
+import java.util.List;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.minecraft.world.item.CreativeModeTabs;
-import project.listenables.fnaf.ListenableSFiveNightsAtFreddyS;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.ItemLore;
+import project.listenables.fnaf.ListenableSFiveNightsAtFreddyS;
 import project.listenables.fnaf.entity.ModEntities;
 import project.listenables.fnaf.item.custom.HandTruckItem;
-
-import java.util.function.Function;
 
 public class ModItems {
 
     public static final Item HAND_TRUCK = registerItem("hand_truck", HandTruckItem::new);
 
+    private static Item.Properties withLore(String name, Item.Properties properties) {
+        if (!name.equals("hand_truck")) return properties;
+        String prefix = "item.listenables_fnaf." + name + ".lore.";
+        return properties.component(DataComponents.LORE,
+                new ItemLore(List.of(
+                        Component.translatable(prefix + 1),
+                        Component.translatable(prefix + 2),
+                        Component.translatable(prefix + 3))));
+    }
+
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
         return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(ListenableSFiveNightsAtFreddyS.MOD_ID, name),
-                function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ListenableSFiveNightsAtFreddyS.MOD_ID, name)))));
+                function.apply(withLore(name, new Item.Properties()).setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ListenableSFiveNightsAtFreddyS.MOD_ID, name)))));
     }
 
     public static final Item BONNIETHERABBIT_SPAWNEGG =
             registerItem("bonnie_the_rabbit_spawn_egg",
                     properties -> new SpawnEggItem(
                             properties.spawns(ModEntities.BONNIETHERABBIT)
+                    ));
+    public static final Item PROTOTYPEBONNIE_SPAWNEGG =
+            registerItem("prototype_bonnie_spawn_egg",
+                    properties -> new SpawnEggItem(
+                            properties.spawns(ModEntities.PROTOTYPEBONNIE)
+                    ));
+    public static final Item WITHEREDBONNIE_SPAWNEGG =
+            registerItem("withered_bonnie_spawn_egg",
+                    properties -> new SpawnEggItem(
+                            properties.spawns(ModEntities.WITHEREDBONNIE)
+                    ));
+    public static final Item WITHEREDFREDDY_SPAWNEGG =
+            registerItem("withered_freddy_spawn_egg",
+                    properties -> new SpawnEggItem(
+                            properties.spawns(ModEntities.WITHEREDFREDDY)
                     ));
     public static final Item CHICATHECHICKEN_SPAWNEGG =
             registerItem("chica_the_chicken_spawn_egg",
@@ -52,9 +80,5 @@ public class ModItems {
 
     public  static void registerModItems() {
         ListenableSFiveNightsAtFreddyS.LOGGER.info("Registering Mod Items for: "+ ListenableSFiveNightsAtFreddyS.MOD_ID);
-
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
-            output.accept(HAND_TRUCK);
-        });
     }
 }

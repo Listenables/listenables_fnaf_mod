@@ -40,3 +40,4 @@ replay_*.log
 *.jfr
 /.blockbench/
 /run-client2/
+/src/main/generated/.cache/

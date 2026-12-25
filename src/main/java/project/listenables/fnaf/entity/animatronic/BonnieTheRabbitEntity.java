@@ -1,14 +1,23 @@
 package project.listenables.fnaf.entity.animatronic;
 
+import java.util.List;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
 import project.listenables.fnaf.sound.ModSounds;
 
-import java.util.List;
-
 public class BonnieTheRabbitEntity extends AnimatronicEntity {
+
+    protected static String exportedVariant(String variant) {
+        // Keep the model, texture and controller on the same resource set until both exports ship.
+        var mod = FabricLoader.getInstance().getModContainer("listenables_fnaf").orElseThrow();
+        String root = "assets/listenables_fnaf/geckolib/";
+        return mod.findPath(root + "models/entity/" + variant + ".geo.json").isPresent()
+                && mod.findPath(root + "animations/entity/" + variant + ".animation.json").isPresent()
+                ? variant : "bonnie_the_rabbit";
+    }
 
     public BonnieTheRabbitEntity(EntityType<? extends BonnieTheRabbitEntity> entityType, Level level) {
         super(entityType, level);
