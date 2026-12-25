@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.StringArgument;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -28,9 +28,9 @@ public class HandTruckItem extends Item {
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) ->
                 dispatcher.register(Commands.literal("fnaf_set_stage")
                         .executes(ctx -> moveNearest(ctx.getSource().getPlayerOrException(), ""))
-                        .then(Commands.argument("name", StringArgument.word())
+                        .then(Commands.argument("name", StringArgumentType.word())
                                 .executes(ctx -> moveNearest(ctx.getSource().getPlayerOrException(),
-                                        StringArgument.getString(ctx, "name"))))));
+                                        StringArgumentType.getString(ctx, "name"))))));
     }
 
     private static int moveNearest(ServerPlayer player, String name) {

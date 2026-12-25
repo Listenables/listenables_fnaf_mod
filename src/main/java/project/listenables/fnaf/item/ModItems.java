@@ -45,17 +45,17 @@ public class ModItems {
     public static final Item PROTOTYPEBONNIE_SPAWNEGG =
             registerItem("prototype_bonnie_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.PROTOTYPEBONNIE)
+                            properties.spawnEgg(ModEntities.PROTOTYPEBONNIE)
                     ));
     public static final Item WITHEREDBONNIE_SPAWNEGG =
             registerItem("withered_bonnie_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.WITHEREDBONNIE)
+                            properties.spawnEgg(ModEntities.WITHEREDBONNIE)
                     ));
     public static final Item WITHEREDFREDDY_SPAWNEGG =
             registerItem("withered_freddy_spawn_egg",
                     properties -> new SpawnEggItem(
-                            properties.spawns(ModEntities.WITHEREDFREDDY)
+                            properties.spawnEgg(ModEntities.WITHEREDFREDDY)
                     ));
     public static final Item CHICATHECHICKEN_SPAWNEGG =
             registerItem("chica_the_chicken_spawn_egg",
