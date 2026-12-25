@@ -12,5 +12,6 @@ public class FoxyThePirateRenderer<R extends LivingEntityRenderState & GeoRender
 
     public FoxyThePirateRenderer(EntityRendererProvider.Context context) {
         super(context, new FoxyThePirateModel());
+        withRenderLayer(new AnimatronicEyesLayer<>(this));
     }
 }

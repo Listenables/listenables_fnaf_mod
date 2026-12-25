@@ -55,6 +55,7 @@ dependencies {
 }
 
 processResources {
+	exclude '.cache/**'
 	def version = project.version
 	inputs.property "version", version
 
@@ -101,4 +102,13 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+
+tasks.named('sourcesJar') {
+	exclude '.cache/**'
+}
+
+tasks.named("runDatagen") {
+    systemProperty "listenables.datagen", file("src/datagen").absolutePath
+    inputs.dir("src/datagen")
 }

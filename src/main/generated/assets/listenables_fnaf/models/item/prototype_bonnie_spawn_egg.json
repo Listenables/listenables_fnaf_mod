@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "listenables_fnaf:item/prototype_bonnie_spawn_egg"
+  }
+}

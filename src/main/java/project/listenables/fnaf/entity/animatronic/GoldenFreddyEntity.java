@@ -23,7 +23,7 @@ public class GoldenFreddyEntity extends AnimatronicEntity {
     public boolean isStaticProp() { return true; }
 
     @Override
-    protected boolean HasAnimations() { return false; }
+    public boolean hasStageAnimation() { return false; }
 
     @Override
     protected SoundEvent getAnimatronicHurtSound() { return ModSounds.HURT; }
@@ -36,7 +36,7 @@ public class GoldenFreddyEntity extends AnimatronicEntity {
 
     private static final List<WeightedSound> NIGHT_SOUNDS = List.of(
             WeightedSound.of(ModSounds.GF_LAUGH, 2),
-            WeightedSound.of(ModSounds.GF_VOICES, 1),
+            WeightedSound.of(ModSounds.GF_VOICES, 2),
             WeightedSound.silence(17)                    // 3 out of 12 rolls play nothing
     );
 

@@ -2,7 +2,6 @@
 package project.listenables.fnaf.entity;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -12,13 +11,15 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-
 import project.listenables.fnaf.ListenableSFiveNightsAtFreddyS;
 import project.listenables.fnaf.entity.animatronic.BonnieTheRabbitEntity;
 import project.listenables.fnaf.entity.animatronic.ChicaTheChickenEntity;
 import project.listenables.fnaf.entity.animatronic.FoxyThePirateEntity;
 import project.listenables.fnaf.entity.animatronic.FreddyFazbearEntity;
 import project.listenables.fnaf.entity.animatronic.GoldenFreddyEntity;
+import project.listenables.fnaf.entity.animatronic.PrototypeBonnieEntity;
+import project.listenables.fnaf.entity.animatronic.WitheredBonnieEntity;
+import project.listenables.fnaf.entity.animatronic.WitheredFreddyEntity;
 
 public class ModEntities {
 
@@ -27,6 +28,24 @@ public class ModEntities {
             EntityType.Builder.<BonnieTheRabbitEntity>of(BonnieTheRabbitEntity::new, MobCategory.CREATURE)
                     .sized(0.8f, 2.9f),
             BonnieTheRabbitEntity.createAttributes()
+    );
+    public static final EntityType<PrototypeBonnieEntity> PROTOTYPEBONNIE = register(
+            createKey("prototype_bonnie"),
+            EntityType.Builder.<PrototypeBonnieEntity>of(PrototypeBonnieEntity::new, MobCategory.CREATURE)
+                    .sized(0.8f, 2.9f),
+            PrototypeBonnieEntity.createAttributes()
+    );
+    public static final EntityType<WitheredBonnieEntity> WITHEREDBONNIE = register(
+            createKey("withered_bonnie"),
+            EntityType.Builder.<WitheredBonnieEntity>of(WitheredBonnieEntity::new, MobCategory.CREATURE)
+                    .sized(0.8f, 2.9f),
+            WitheredBonnieEntity.createAttributes()
+    );
+    public static final EntityType<WitheredFreddyEntity> WITHEREDFREDDY = register(
+            createKey("withered_freddy"),
+            EntityType.Builder.<WitheredFreddyEntity>of(WitheredFreddyEntity::new, MobCategory.CREATURE)
+                    .sized(0.8f, 2.9f),
+            WitheredFreddyEntity.createAttributes()
     );
     public static final EntityType<ChicaTheChickenEntity> CHICATHECHICKEN = register(
             createKey("chica_the_chicken"),

@@ -1,0 +1,76 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            8,
+            1,
+            0,
+            0
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            8,
+            1,
+            0,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            7,
+            0,
+            8,
+            1
+          ]
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/security_door",
+    "particle": "listenables_fnaf:block/security_door"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "listenables_fnaf:block/tiled_floor_orange",
+    "side": "listenables_fnaf:block/tiled_floor_orange",
+    "top": "listenables_fnaf:block/tiled_floor_orange"
+  }
+}

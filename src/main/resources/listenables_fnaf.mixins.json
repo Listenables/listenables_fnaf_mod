@@ -3,7 +3,7 @@
 	"package": "project.listenables.fnaf.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"ExampleMixin", "SpawnEggFacingMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "listenables_fnaf:block/tiled_floor_green",
+    "side": "listenables_fnaf:block/tiled_floor_green",
+    "top": "listenables_fnaf:block/tiled_floor_green"
+  }
+}
