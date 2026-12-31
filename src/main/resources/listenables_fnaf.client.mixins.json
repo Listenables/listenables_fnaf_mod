@@ -3,7 +3,7 @@
 	"package": "project.listenables.fnaf.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+		"ExampleClientMixin", "ScareCamera", "ScareHud", "ScareHand", "FlatPosterMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -46,6 +46,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import project.listenables.fnaf.ListenableSFiveNightsAtFreddyS;
 import project.listenables.fnaf.WorldSettings;
+import project.listenables.fnaf.WorldSettings.NumberRule;
 import project.listenables.fnaf.entity.animatronic.goal.GoToStageGoal;
 import project.listenables.fnaf.entity.animatronic.goal.RoamGoal;
 import project.listenables.fnaf.sound.ModSounds;
@@ -75,6 +76,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         super.defineSynchedData(builder);
         builder.define(DATA_STATE, AnimatronicState.TO_STAGE.ordinal());
         builder.define(DATA_CHASING, false);
+        builder.define(SCENE, 0);
         builder.define(DATA_STATIC_STAGE, isStaticProp());
     }
 
@@ -122,7 +124,6 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
     private static final int AMBIENT_MIN_TICKS = 15 * 20;
     private static final int AMBIENT_MAX_TICKS = 35 * 20;
-    private static final double NOTICE_RANGE = 10.0;
     private boolean noticePending;
     private static final int NOTICE_COOLDOWN_TICKS = 8 * 20;
 
@@ -184,6 +185,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
         ambientSoundCooldown = AMBIENT_MIN_TICKS
                 + random.nextInt(AMBIENT_MAX_TICKS - AMBIENT_MIN_TICKS + 1);
+        ambientSoundCooldown = (ambientSoundCooldown * 2) >> NumberRule.AMBIENT_FREQUENCY.get(level());
     }
 
     /** Footstep sound. Return null to keep vanilla block-based steps. */
@@ -230,7 +232,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
             noticePending = false;
             return;
         }
-        if (distanceToSqr(player) > NOTICE_RANGE * NOTICE_RANGE) return;
+        if (distanceToSqr(player) > Math.pow(NumberRule.NOTICE_DISTANCE.get(level()), 2)) return;
 
         // Consume this acquisition once, even if the cooldown suppresses playback.
         noticePending = false;
@@ -321,7 +323,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     }
 
     public boolean isRoaming() {
-        return getAnimatronicState() == AnimatronicState.ROAM;
+        return scene()==0 && getAnimatronicState() == AnimatronicState.ROAM;
     }
 
     // ------------------------------------------------------------------
@@ -401,6 +403,9 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
             return;
         }
 
+        if (scene()==-3) return;
+        if (project.listenables.fnaf.Scares.paused(this)) { setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); return; }
+        if (tickCount % 20 == 1) getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(NumberRule.DETECTION_DISTANCE.get(level()));
         if (stagePosition == null) {
             if (!onGround()) return;
             setStage(position(), level().dimension(), getYRot());
@@ -515,6 +520,10 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        if (scene()!=0) output.putBoolean("NoAI",super.isNoAi());
+        if (breaker!=null) output.store("Breaker",BlockPos.CODEC,breaker);
+        if (blackoutSpot!=null) output.store("BlackoutSpot",BlockPos.CODEC,blackoutSpot);
+        output.putLong("LastOutage", lastOutage);
         output.putBoolean("StaticStage", isStaticStage());
 
         output.putString("AnimatronicState", getAnimatronicState().name());
@@ -531,6 +540,9 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
+        breaker=input.read("Breaker",BlockPos.CODEC).orElse(null);
+        blackoutSpot=input.read("BlackoutSpot",BlockPos.CODEC).orElse(null);
+        lastOutage=input.getLongOr("LastOutage",0L);
         // Vanilla restores PersistenceRequired from disk, including false in older saves.
         setPersistenceRequired();
         entityData.set(DATA_STATIC_STAGE, input.getBooleanOr("StaticStage", isStaticProp()));
@@ -559,6 +571,14 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     // ------------------------------------------------------------------
 
     /** Static props never walk, roam, chase or attack. They sit on their stage and are only moved or packed by the hand truck. */
+    private static final EntityDataAccessor<Integer> SCENE =
+            SynchedEntityData.defineId(AnimatronicEntity.class, EntityDataSerializers.INT);
+    public BlockPos breaker, blackoutSpot;
+    public long lastOutage;
+    public int scene() { return entityData.get(SCENE); }
+    public void scene(int value) { entityData.set(SCENE, value); }
+    @Override public boolean isNoAi() { return super.isNoAi() || (scene()!=0 && scene()!=-3); }
+
     public boolean isStaticProp() { return false; }
 
     /** Chase speed multiplier used by the melee goal. 1.0 = normal. */
@@ -588,13 +608,8 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
                 && isChasing()
                 && getDeltaMovement().horizontalDistanceSqr() > 0.0025;
 
-        if (!running) {
-            chaseSoundCooldown = 0;
-            return;
-        }
-        if (chaseSoundCooldown-- > 0) {
-            return;
-        }
+        if (chaseSoundCooldown > 0) chaseSoundCooldown--;
+        if (!running || chaseSoundCooldown > 0) return;
 
         playSound(sound, 1.0f, getSoundPitch());
         chaseSoundCooldown = getChaseSoundInterval();
@@ -603,7 +618,6 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
     private static final int STUCK_CHECK_INTERVAL = 40;          // every 2 s
     private static final double STUCK_MIN_PROGRESS = 0.75;       // blocks closer per check
     private static final int STUCK_CHECKS_BEFORE_TELEPORT = 5;   // about 10 s with no progress
-    private static final int TO_STAGE_TIMEOUT = 20 * 45;         // Bedrock fallback after 45 seconds
 
     private int toStageTicks = 0;
     private int stuckChecks = 0;
@@ -618,7 +632,7 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
         }
 
         toStageTicks++;
-        if (toStageTicks >= TO_STAGE_TIMEOUT) {
+        if (toStageTicks >= 20 * NumberRule.STAGE_TIMEOUT.get(level())) {
             teleportToStage();
             return;
         }
@@ -731,6 +745,9 @@ public abstract class AnimatronicEntity extends PathfinderMob implements GeoEnti
 
     private PlayState animationHandler(AnimationTest<AnimatronicEntity> state) {
         String base = "animation." + animationName();
+        if (scene()>0) return state.setAndContinue(RawAnimation.begin().thenPlayAndHold(base+".jumpscare"));
+        if (scene()==-3) return state.setAndContinue(RawAnimation.begin().thenLoop(base+".walk"));
+        if (scene()!=0) return state.setAndContinue(RawAnimation.begin().thenLoop(base+".static"));
 
         // Fallback in case an animatronic has no animations besides a static pose.
         if (!hasStageAnimation()) return state.setAndContinue(RawAnimation.begin().thenLoop(base + ".static"));

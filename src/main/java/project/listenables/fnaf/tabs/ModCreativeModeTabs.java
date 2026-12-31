@@ -17,7 +17,7 @@ public class ModCreativeModeTabs {
             FabricCreativeModeTab.builder()
                     .icon(() -> new ItemStack(ModItems.HAND_TRUCK))
                     .title(Component.translatable("tab.listenables_fnaf.fnaf_items"))
-                    .displayItems((parameters, output) -> output.accept(ModItems.HAND_TRUCK))
+                    .displayItems((parameters, output) -> { output.accept(ModItems.HAND_TRUCK); ModItems.EXTRA.forEach(output::accept); })
                     .build());
 
     public static final CreativeModeTab FNAF_BLOCKS = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,

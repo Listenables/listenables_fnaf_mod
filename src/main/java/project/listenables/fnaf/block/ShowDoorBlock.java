@@ -110,7 +110,7 @@ final class ShowDoorBlock extends Block {
             BlockState other = level.getBlockState(part);
             if (other.is(this) && other.getValue(PART) == i) level.removeBlock(part, false);
         }
-        if (security) PanelBlock.clearIndicators(level, base);
+        if (security) { Power.get(level).remove(level,base); PanelBlock.clearIndicators(level, base); }
         super.affectNeighborsAfterRemoval(state, level, pos, moved);
     }
 
@@ -130,7 +130,7 @@ final class ShowDoorBlock extends Block {
 
     enum Action { SYNC, CLICK, BUTTON, TIMEOUT }
 
-    private List<BlockPos> group(ServerLevel level, BlockPos base, BlockState state) {
+    List<BlockPos> group(ServerLevel level, BlockPos base, BlockState state) {
         Direction side = state.getValue(HORIZONTAL_FACING).getClockWise();
         for (boolean right : new boolean[]{state.getValue(RIGHT), !state.getValue(RIGHT)}) {
             BlockPos other = base.relative(right ? side : side.getOpposite());
@@ -161,7 +161,10 @@ final class ShowDoorBlock extends Block {
         }
         var panels = security ? PanelBlock.connected(level, doors) : List.<BlockPos>of();
         boolean wasOpen = state.getValue(OPEN);
-        if (!panels.isEmpty()) {
+        if (security && doors.stream().anyMatch(p -> !Power.get(level).supplied(level,p,true))) {
+            open=true;
+            timed=false;
+        } else if (!panels.isEmpty()) {
             if (action == Action.CLICK) return;
             open = powered || action == Action.TIMEOUT || (action == Action.BUTTON ? !wasOpen : !timed);
             if (!open && !timed) {

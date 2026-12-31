@@ -29,6 +29,7 @@ public class ListenableSFiveNightsAtFreddyS implements ModInitializer {
 		ModBlocks.initialize();
         HandTruckItem.registerCommand();
         WorldSettings.initialize();
+        Scares.initialize();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 
 		ModEntities.initialize();

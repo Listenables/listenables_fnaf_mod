@@ -57,17 +57,24 @@ public final class ModBlockProvider implements DataProvider {
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         files.clear();
         var names = read("en_us");
+        var decor = read("decor");
+        decor.entrySet().forEach(entry -> emit(ASSETS + entry.getKey(), entry.getValue()));
         var pickaxe = new ArrayList<String>();
         for (Block block : ModBlocks.ALL) {
             String id = BuiltInRegistries.BLOCK.getKey(block).getPath();
             pickaxe.add(MOD_ID + ":" + id);
-            boolean flat = block == ModBlocks.PANEL || block == ModBlocks.KITCHEN_DOOR || block == ModBlocks.SECURITY_DOOR;
-            if (block == ModBlocks.PANEL) panel(id);
+            boolean flat = block == ModBlocks.PANEL || id.endsWith("_door");
+            if (decor.has("blockstates/" + id)) {
+                // Multipart models are supplied by the decoration geometry converter.
+            } else if (block == ModBlocks.PANEL) panel(id);
             else if (flat) door(id, block == ModBlocks.SECURITY_DOOR);
-            else if (id.startsWith("tiled_")) tile(block, id, names);
+            else if (id.startsWith("tiled_") || block instanceof SlabBlock || block instanceof StairBlock)
+                tile(block, id, names);
             else {
                 if (id.startsWith("checkered_wall_")) {
-                    model(id, "cube_column", Map.of("side", BLOCK + id, "end", BLOCK + "basic_wall"));
+                    String end = id.startsWith("checkered_wall_sand_") ? "basic_wall_sand"
+                            : id.startsWith("checkered_wall_limestone_") ? "limestone_bricks" : "basic_wall";
+                    model(id, "cube_column", Map.of("side", BLOCK + id, "end", BLOCK + end));
                     String color = id.substring("checkered_wall_".length());
                     if (!names.has(block.getDescriptionId()))
                         names.addProperty(block.getDescriptionId(), "Checkered Wall (" + title(color) + ")");
@@ -82,13 +89,19 @@ public final class ModBlockProvider implements DataProvider {
         }
         emit("data/minecraft/tags/block/mineable/pickaxe", Map.of("replace", false, "values", pickaxe));
         for (var option : WorldSettings.Option.values()) {
+            names.addProperty(option.rule.getDescriptionId() + ".description", option.description);
             names.addProperty(option.rule.getDescriptionId(), "FNaF • " + switch (option) {
                 case ROAM -> "Roam at night";
                 case AMBIENT -> "Nighttime ambient sounds";
                 case NOTICE -> "Player detection sounds";
                 case NIGHT_TRUCK -> "Allow the Hand Truck at night";
                 case DEBUG -> "Debug messages";
+                default -> title(option.name().toLowerCase(java.util.Locale.ROOT));
             });
+        }
+        for (var rule : WorldSettings.NumberRule.values()) {
+            names.addProperty(rule.rule.getDescriptionId() + ".description", rule.description);
+            names.addProperty(rule.rule.getDescriptionId(), "FNaF • " + title(rule.name().toLowerCase(java.util.Locale.ROOT)));
         }
         emit(ASSETS + "lang/en_us", names);
         var sounds = new JsonObject();
@@ -139,10 +152,22 @@ public final class ModBlockProvider implements DataProvider {
     }
 
     private void tile(Block block, String id, JsonObject names) {
-        String[] parts = id.split("_", 3);
-        String color = title(parts[2]);
-        names.addProperty(block.getDescriptionId(), "Tiled " + title(parts[1]) + " (" + color + ")");
-        String floor = "tiled_floor_" + parts[2];
+        String floor;
+        if (id.startsWith("tiled_")) {
+            String[] parts = id.split("_", 3);
+            String colors = parts[2];
+            for (var dye : net.minecraft.world.item.DyeColor.values()) {
+                String first = dye.getName() + "_";
+                if (colors.startsWith(first)) {
+                    colors = dye.getName() + "_&_" + colors.substring(first.length());
+                    break;
+                }
+            }
+            names.addProperty(block.getDescriptionId(), "Tiled " + title(parts[1]) + " (" + title(colors) + ")");
+            floor = "tiled_floor_" + parts[2];
+        } else {
+            floor = id.startsWith("limestone_brick_") ? "limestone_bricks" : id.substring(0, id.lastIndexOf('_'));
+        }
         String texture = BLOCK + floor;
         var textures = Map.of("bottom", texture, "top", texture, "side", texture);
         if (block instanceof SlabBlock) {
@@ -216,7 +241,7 @@ public final class ModBlockProvider implements DataProvider {
                 String name = template + (right ? "_right" : "");
                 if (security && open && part < 2) name += "_empty";
                 else {
-                    var element = geometry.getAsJsonObject(template).deepCopy();
+                    var element = geometry.getAsJsonObject(security ? template : template.replace(id, "kitchen_door")).deepCopy();
                     if (right) for (String side : List.of("north", "south")) {
                         var uv = element.getAsJsonObject("faces").getAsJsonObject(side).getAsJsonArray("uv");
                         var u = uv.get(0);

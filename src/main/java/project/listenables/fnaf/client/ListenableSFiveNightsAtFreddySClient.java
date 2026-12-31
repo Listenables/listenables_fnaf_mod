@@ -19,7 +19,12 @@ public class ListenableSFiveNightsAtFreddySClient implements ClientModInitialize
 
 	@Override
 	public void onInitializeClient() {
+        ScareView.initialize();
         ModBlocks.playPanelBuzz = PanelBuzz::play;
+        ModBlocks.playBreakerBuzz = PanelBuzz::warn;
+        net.minecraft.core.Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                project.listenables.fnaf.ListenableSFiveNightsAtFreddyS.id("decoration"),
+                (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<project.listenables.fnaf.block.DisplayData, DisplayRenderer.State>) DisplayRenderer::new);
 		EntityRenderers.register(
 				BuiltInClientRegistries.ENTITY_RENDERER,
 				ModEntities.BONNIETHERABBIT,
