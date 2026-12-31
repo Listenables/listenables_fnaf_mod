@@ -1,0 +1,63 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14,
+            0,
+            16,
+            10
+          ]
+        },
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14,
+            0,
+            16,
+            10
+          ]
+        },
+        "south": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14,
+            0,
+            16,
+            10
+          ]
+        },
+        "west": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14,
+            0,
+            16,
+            10
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        16,
+        8.5
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/ceiling_lamp",
+    "particle": "listenables_fnaf:block/ceiling_lamp"
+  }
+}

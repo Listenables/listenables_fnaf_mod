@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "lit=false,up=false,down=false": {
+      "model": "listenables_fnaf:block/ceiling_lamp_000"
+    },
+    "lit=false,up=false,down=true": {
+      "model": "listenables_fnaf:block/ceiling_lamp_001"
+    },
+    "lit=false,up=true,down=false": {
+      "model": "listenables_fnaf:block/ceiling_lamp_010"
+    },
+    "lit=false,up=true,down=true": {
+      "model": "listenables_fnaf:block/ceiling_lamp_011"
+    },
+    "lit=true,up=false,down=false": {
+      "model": "listenables_fnaf:block/ceiling_lamp"
+    },
+    "lit=true,up=false,down=true": {
+      "model": "listenables_fnaf:block/ceiling_lamp_101"
+    },
+    "lit=true,up=true,down=false": {
+      "model": "listenables_fnaf:block/ceiling_lamp_110"
+    },
+    "lit=true,up=true,down=true": {
+      "model": "listenables_fnaf:block/ceiling_lamp_111"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "listenables_fnaf:block/tiled_slab_gray_brown"
+    },
+    "type=double": {
+      "model": "listenables_fnaf:block/tiled_floor_gray_brown"
+    },
+    "type=top": {
+      "model": "listenables_fnaf:block/tiled_slab_gray_brown_top"
+    }
+  }
+}

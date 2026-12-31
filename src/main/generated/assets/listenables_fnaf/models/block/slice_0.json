@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            11,
+            0.5,
+            13,
+            0
+          ]
+        },
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            12,
+            3.5,
+            11.5,
+            6
+          ]
+        },
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            11.5,
+            3.5,
+            14,
+            6
+          ]
+        },
+        "up": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14,
+            3.5,
+            12,
+            4
+          ]
+        },
+        "west": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            8,
+            3.5,
+            8.5,
+            6
+          ]
+        }
+      },
+      "from": [
+        4,
+        1.10427,
+        9.32907
+      ],
+      "rotation": {
+        "origin": [
+          4.11514,
+          5.63965,
+          8.65407
+        ],
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "to": [
+        8,
+        5.10427,
+        9.82907
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/pizza_serving_stand",
+    "particle": "listenables_fnaf:block/pizza_serving_stand"
+  }
+}

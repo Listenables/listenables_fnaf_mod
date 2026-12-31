@@ -12,7 +12,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -60,13 +60,13 @@ public final class ModBlocks {
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory) {
         var id = ListenableSFiveNightsAtFreddyS.id(name);
         var sounds = switch (name) {
-            case "player_plushie", "scattered_paper" -> BlockSoundSets.WOOL;
+            case "player_plushie", "scattered_paper" -> SoundType.WOOL;
             case "party_table_plain", "party_table_colorful", "party_table_pastel",
-                    "wall_decor_pizza", "fazbear_cup", "plastic_plate" -> BlockSoundSets.WOOD;
+                    "wall_decor_pizza", "fazbear_cup", "plastic_plate" -> SoundType.WOOD;
             case "creative_wall_mounted_breaker_switch", "wall_mounted_breaker_switch",
                     "recessed_light", "ceiling_lamp", "pizza_serving_stand", "wall_mounted_buttons",
-                    "kitchen_door", "employee_only_door", "glass_entrance_door", "security_door" -> BlockSoundSets.METAL;
-            default -> BlockSoundSets.DEEPSLATE;
+                    "kitchen_door", "employee_only_door", "glass_entrance_door", "security_door" -> SoundType.METAL;
+            default -> SoundType.DEEPSLATE;
         };
         var properties = BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).sound(sounds)
                 .strength(2.0F, 30.0F).setId(ResourceKey.create(Registries.BLOCK, id));

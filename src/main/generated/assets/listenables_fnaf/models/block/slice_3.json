@@ -1,0 +1,239 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            11,
+            0.5,
+            13,
+            0
+          ]
+        },
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            12,
+            3.5,
+            11.5,
+            6
+          ]
+        },
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            11.5,
+            3.5,
+            14,
+            6
+          ]
+        },
+        "up": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14,
+            3.5,
+            12,
+            4
+          ]
+        },
+        "west": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            8,
+            3.5,
+            8.5,
+            6
+          ]
+        }
+      },
+      "from": [
+        4,
+        1.10427,
+        9.32907
+      ],
+      "rotation": {
+        "origin": [
+          4.11514,
+          5.63965,
+          8.65407
+        ],
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "to": [
+        8,
+        5.10427,
+        9.82907
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14.5,
+            7.5,
+            15,
+            8
+          ]
+        },
+        "south": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            14.5,
+            7.5,
+            15,
+            8
+          ]
+        }
+      },
+      "from": [
+        7.27526,
+        5.26465,
+        8.16158
+      ],
+      "rotation": {
+        "origin": [
+          7.27526,
+          5.26465,
+          8.16158
+        ],
+        "x": -90,
+        "y": 27.5,
+        "z": -180
+      },
+      "to": [
+        8.27526,
+        6.26465,
+        8.16158
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            15.5,
+            7.5,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            15.5,
+            7.5,
+            16,
+            8
+          ]
+        }
+      },
+      "from": [
+        7.52526,
+        5.06465,
+        6.91158
+      ],
+      "rotation": {
+        "origin": [
+          7.52526,
+          5.06465,
+          6.91158
+        ],
+        "x": -90,
+        "y": 27.5,
+        "z": -180
+      },
+      "to": [
+        8.52526,
+        6.06465,
+        6.91158
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            15,
+            7,
+            15.5,
+            7.5
+          ]
+        },
+        "south": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            15,
+            7,
+            15.5,
+            7.5
+          ]
+        }
+      },
+      "from": [
+        8.30291,
+        6.80245,
+        7.72907
+      ],
+      "rotation": {
+        "origin": [
+          8.36514,
+          4.63965,
+          8.15407
+        ],
+        "x": -90,
+        "y": -62.5,
+        "z": 180
+      },
+      "to": [
+        9.30291,
+        7.80245,
+        7.72907
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            15,
+            7,
+            15.5,
+            7.5
+          ]
+        }
+      },
+      "from": [
+        5,
+        5.06,
+        6
+      ],
+      "to": [
+        6,
+        5.06,
+        7
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/pizza_serving_stand",
+    "particle": "listenables_fnaf:block/pizza_serving_stand"
+  }
+}

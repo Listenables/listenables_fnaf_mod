@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            2,
+            10,
+            0
+          ]
+        },
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            2,
+            2,
+            0,
+            12
+          ]
+        },
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            2,
+            2,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            10,
+            2
+          ]
+        },
+        "west": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            2,
+            2,
+            12
+          ]
+        }
+      },
+      "from": [
+        3,
+        3,
+        14.5
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/wall_decor_pizza",
+    "particle": "listenables_fnaf:block/wall_decor_pizza"
+  }
+}

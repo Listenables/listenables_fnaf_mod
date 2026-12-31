@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "lit=false,up=false,down=false": {
+      "model": "listenables_fnaf:block/recessed_light_000"
+    },
+    "lit=false,up=false,down=true": {
+      "model": "listenables_fnaf:block/recessed_light_001"
+    },
+    "lit=false,up=true,down=false": {
+      "model": "listenables_fnaf:block/recessed_light_010"
+    },
+    "lit=false,up=true,down=true": {
+      "model": "listenables_fnaf:block/recessed_light_011"
+    },
+    "lit=true,up=false,down=false": {
+      "model": "listenables_fnaf:block/recessed_light"
+    },
+    "lit=true,up=false,down=true": {
+      "model": "listenables_fnaf:block/recessed_light_101"
+    },
+    "lit=true,up=true,down=false": {
+      "model": "listenables_fnaf:block/recessed_light_110"
+    },
+    "lit=true,up=true,down=true": {
+      "model": "listenables_fnaf:block/recessed_light_111"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "listenables_fnaf:block/tiled_floor_cyan_purple",
+    "side": "listenables_fnaf:block/tiled_floor_cyan_purple",
+    "top": "listenables_fnaf:block/tiled_floor_cyan_purple"
+  }
+}

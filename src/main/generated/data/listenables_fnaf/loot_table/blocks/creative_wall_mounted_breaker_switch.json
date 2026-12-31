@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "listenables_fnaf:creative_wall_mounted_breaker_switch"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

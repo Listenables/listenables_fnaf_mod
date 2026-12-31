@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "listenables_fnaf:block/limestone_bricks",
+    "side": "listenables_fnaf:block/checkered_wall_limestone_brown"
+  }
+}
