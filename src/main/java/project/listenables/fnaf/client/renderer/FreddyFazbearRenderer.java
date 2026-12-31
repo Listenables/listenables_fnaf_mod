@@ -13,5 +13,7 @@ public class FreddyFazbearRenderer<R extends LivingEntityRenderState & GeoRender
     public FreddyFazbearRenderer(EntityRendererProvider.Context context) {
         super(context, new FreddyFazbearModel());
         withRenderLayer(new AnimatronicEyesLayer<>(this));
+        withRenderLayer(new BlackoutEyes<>(this, true));
+        withRenderLayer(new BlackoutEyes<>(this, false));
     }
 }

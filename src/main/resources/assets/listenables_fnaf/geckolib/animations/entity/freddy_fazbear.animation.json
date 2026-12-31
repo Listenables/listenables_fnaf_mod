@@ -1025,6 +1025,87 @@
 					}
 				}
 			}
+		},
+		"animation.freddy_fazbear.jumpscare": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.6,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.18": [9, 0, 0],
+						"0.36": [-7, 0, 0],
+						"0.65": [6, 0, 0],
+						"1.0": [-5, 0, 0],
+						"1.45": [0, 0, 0]
+					},
+					"position": [1, 0.5, 0]
+				},
+				"upper_head": {
+					"rotation": {
+						"0.0": [0, 0, -12.5],
+						"0.15": [0, 0, -15.5],
+						"0.75": [0, 0, -28],
+						"0.9": [0, 0, -12.5]
+					}
+				},
+				"upper_right_leg": {
+					"rotation": [5, 0, 0]
+				},
+				"lower_right_leg": {
+					"rotation": [-5, 0, 0]
+				},
+				"right_foot": {
+					"rotation": [0, 0, 5]
+				},
+				"upper_left_leg": {
+					"rotation": [-5, 0, 0]
+				},
+				"lower_left_leg": {
+					"rotation": [5, 0, 0]
+				},
+				"left_foot": {
+					"rotation": [0, 0, 5]
+				},
+				"lower_head": {
+					"rotation": {
+						"0.0": [0, 0, 15],
+						"0.15": [0, 0, 22.5]
+					}
+				},
+				"right_pupil": {
+					"position": [0, 0, 0]
+				},
+				"left_pupil": {
+					"position": [0, 0, 0]
+				},
+				"right_ear": {
+					"rotation": [10, 0, 0]
+				},
+				"left_ear": {
+					"rotation": [-10, 0, 0]
+				},
+				"upper_right_arm": {
+					"rotation": [162.5, 82.5, -180],
+					"position": [0, 0, 0]
+				},
+				"lower_right_arm": {
+					"rotation": [16.7364, -5.1879, 16.7364]
+				},
+				"right_hand": {
+					"rotation": [16.5039, -5.903, 19.1431]
+				},
+				"upper_left_arm": {
+					"rotation": [36.2484, -58.1577, -10.9195],
+					"position": [2, -1, 0]
+				},
+				"lower_left_arm": {
+					"rotation": [-7.0339, -51.8838, 26.4697]
+				},
+				"left_hand": {
+					"rotation": [-29.0136, -58.1326, 27.4234]
+				}
+			}
 		}
 	}
 }
