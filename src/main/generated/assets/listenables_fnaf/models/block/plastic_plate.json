@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            8,
+            6
+          ]
+        },
+        "north": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ]
+        },
+        "south": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            8,
+            8,
+            0,
+            6
+          ]
+        },
+        "up": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ]
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/plastic_plate",
+    "particle": "listenables_fnaf:block/plastic_plate"
+  }
+}

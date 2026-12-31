@@ -122,5 +122,107 @@
       "listenables_fnaf:bonnie/bonnie_jumpscare"
     ],
     "subtitle": "subtitle.prototype_bonnie.jumpscare"
+  },
+  "breaker.power_on": {
+    "sounds": [
+      "listenables_fnaf:breaker_power_on"
+    ],
+    "subtitle": "subtitle.breaker.power_on"
+  },
+  "breaker.power_off": {
+    "sounds": [
+      "listenables_fnaf:breaker_power_off"
+    ],
+    "subtitle": "subtitle.breaker.power_off"
+  },
+  "voice.0_0": {
+    "sounds": [
+      "listenables_fnaf:voice_0_0"
+    ],
+    "subtitle": "subtitle.voice.0_0"
+  },
+  "voice.0_1": {
+    "sounds": [
+      "listenables_fnaf:voice_0_1"
+    ],
+    "subtitle": "subtitle.voice.0_1"
+  },
+  "voice.0_2": {
+    "sounds": [
+      "listenables_fnaf:voice_0_2"
+    ],
+    "subtitle": "subtitle.voice.0_2"
+  },
+  "voice.0_3": {
+    "sounds": [
+      "listenables_fnaf:voice_0_3"
+    ],
+    "subtitle": "subtitle.voice.0_3"
+  },
+  "voice.0_4": {
+    "sounds": [
+      "listenables_fnaf:voice_0_4"
+    ],
+    "subtitle": "subtitle.voice.0_4"
+  },
+  "voice.1_0": {
+    "sounds": [
+      "listenables_fnaf:voice_1_0"
+    ],
+    "subtitle": "subtitle.voice.1_0"
+  },
+  "voice.1_1": {
+    "sounds": [
+      "listenables_fnaf:voice_1_1"
+    ],
+    "subtitle": "subtitle.voice.1_1"
+  },
+  "voice.1_2": {
+    "sounds": [
+      "listenables_fnaf:voice_1_2"
+    ],
+    "subtitle": "subtitle.voice.1_2"
+  },
+  "voice.1_3": {
+    "sounds": [
+      "listenables_fnaf:voice_1_3"
+    ],
+    "subtitle": "subtitle.voice.1_3"
+  },
+  "voice.1_4": {
+    "sounds": [
+      "listenables_fnaf:voice_1_4"
+    ],
+    "subtitle": "subtitle.voice.1_4"
+  },
+  "voice.2_0": {
+    "sounds": [
+      "listenables_fnaf:voice_2_0"
+    ],
+    "subtitle": "subtitle.voice.2_0"
+  },
+  "voice.2_1": {
+    "sounds": [
+      "listenables_fnaf:voice_2_1"
+    ],
+    "subtitle": "subtitle.voice.2_1"
+  },
+  "voice.2_2": {
+    "sounds": [
+      "listenables_fnaf:voice_2_2"
+    ],
+    "subtitle": "subtitle.voice.2_2"
+  },
+  "voice.2_3": {
+    "sounds": [
+      "listenables_fnaf:voice_2_3"
+    ],
+    "subtitle": "subtitle.voice.2_3"
+  },
+  "voice.2_4": {
+    "sounds": [
+      "listenables_fnaf:voice_2_4"
+    ],
+    "subtitle": "subtitle.voice.2_4"
   }
 }

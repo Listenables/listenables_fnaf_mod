@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=east,mode=0": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch",
+      "y": 90
+    },
+    "facing=east,mode=1": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_on",
+      "y": 90
+    },
+    "facing=east,mode=2": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_tripped",
+      "y": 90
+    },
+    "facing=north,mode=0": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch",
+      "y": 0
+    },
+    "facing=north,mode=1": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_on",
+      "y": 0
+    },
+    "facing=north,mode=2": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_tripped",
+      "y": 0
+    },
+    "facing=south,mode=0": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch",
+      "y": 180
+    },
+    "facing=south,mode=1": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_on",
+      "y": 180
+    },
+    "facing=south,mode=2": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_tripped",
+      "y": 180
+    },
+    "facing=west,mode=0": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch",
+      "y": 270
+    },
+    "facing=west,mode=1": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_on",
+      "y": 270
+    },
+    "facing=west,mode=2": {
+      "model": "listenables_fnaf:block/creative_wall_mounted_breaker_switch_tripped",
+      "y": 270
+    }
+  }
+}

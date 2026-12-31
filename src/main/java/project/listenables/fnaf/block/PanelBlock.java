@@ -37,14 +37,15 @@ final class PanelBlock extends Block {
         return state.getValue(LIT);
     }
 
+    static final BooleanProperty DIM = BooleanProperty.create("dim");
     private static final BooleanProperty LOCKED = BooleanProperty.create("locked");
     PanelBlock(Properties properties) {
-        super(properties.noOcclusion().noCollision().lightLevel(s -> s.getValue(LIT) ? 15 : 0));
+        super(properties.noOcclusion().noCollision().lightLevel(s -> s.getValue(LIT) ? (s.getValue(DIM) ? 3 : 15) : 0));
         registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(POWERED, false).setValue(LOCKED, false));
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HORIZONTAL_FACING, LIT, POWERED, LOCKED);
+        builder.add(HORIZONTAL_FACING, LIT, POWERED, LOCKED, DIM);
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -89,9 +90,12 @@ final class PanelBlock extends Block {
     static Set<BlockPos> connected(ServerLevel level, List<BlockPos> doors) {
         Set<BlockPos> panels = new HashSet<>();
         for (BlockPos base : doors) {
+            var remote=Power.get(level).panel(base);
+            if (remote!=null && level.hasChunkAt(remote) && level.getBlockState(remote).is(ModBlocks.PANEL)) panels.add(remote);
             for (BlockPos pos : BlockPos.betweenClosed(base.offset(-2, 0, -2), base.offset(2, 2, 2))) {
                 BlockState state = level.getBlockState(pos);
                 if (!state.is(ModBlocks.PANEL)) continue;
+                if (!Power.get(level).doors(level,pos).isEmpty()) continue;
                 BlockPos target = find(level, pos, state);
                 if (target != null && doors.contains(target)) panels.add(pos.immutable());
             }
@@ -115,6 +119,16 @@ final class PanelBlock extends Block {
     }
 
     private static void control(ServerLevel level, BlockPos pos, BlockState state, Player player) {
+        var targets=Power.get(level).doors(level,pos);
+        if (!targets.isEmpty()) {
+            var doorBlock=(ShowDoorBlock)ModBlocks.SECURITY_DOOR;
+            while (!targets.isEmpty()) {
+                var base=targets.iterator().next();
+                targets.removeAll(doorBlock.group(level,base,level.getBlockState(base)));
+                doorBlock.update(level,base,player==null?ShowDoorBlock.Action.SYNC:ShowDoorBlock.Action.BUTTON);
+            }
+            return;
+        }
         BlockPos door = find(level, pos, state);
         if (door != null) {
             ((ShowDoorBlock) ModBlocks.SECURITY_DOOR).update(level, door,
@@ -131,6 +145,7 @@ final class PanelBlock extends Block {
 
     @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
         BlockTimers.cancel(level, pos);
+        Power.get(level).remove(level,pos);
         control(level, pos, state, null);
         super.affectNeighborsAfterRemoval(state, level, pos, moved);
     }
@@ -139,13 +154,14 @@ final class PanelBlock extends Block {
         BlockState state = level.getBlockState(pos);
         if (state.getValue(LOCKED)) return;
         level.setBlock(pos, state.setValue(LIT, false).setValue(LOCKED, true), UPDATE_CLIENTS);
+        Power.get(level).syncPanel(level,pos);
         BlockTimers.start(level, pos, state.getBlock(), ticks);
         level.playSound(null, pos, ModSounds.DISABLED, SoundSource.BLOCKS, 1, 1);
     }
 
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!BlockTimers.expired(level, pos, this)) return;
-        if (state.getValue(LIT)) lock(level, pos, 1200);
+        if (state.getValue(LIT)) lock(level, pos, Math.max(1,20*project.listenables.fnaf.WorldSettings.NumberRule.LIGHT_COOLDOWN.get(level)));
         else level.setBlock(pos, state.setValue(LOCKED, false), UPDATE_CLIENTS);
     }
 
@@ -157,10 +173,11 @@ final class PanelBlock extends Block {
         if (player.isShiftKeyDown() || face != hit.getDirection() || across < 6.25 || across > 9.75
                 || y < 4 || y > 11.5 || (y > 7.5 && y < 8)) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
-            if (state.getValue(LOCKED)) level.playSound(null, pos, ModSounds.DISABLED, SoundSource.BLOCKS, 1, 1);
+            if (state.getValue(LOCKED) || !Power.get(server).supplied(server,pos,false)) level.playSound(null, pos, ModSounds.DISABLED, SoundSource.BLOCKS, 1, 1);
             else if (y >= 8) control(server, pos, state, player);
             else {
                 level.setBlock(pos, state.cycle(LIT), UPDATE_CLIENTS);
+                Power.get(server).syncPanel(server,pos);
                 if (state.getValue(LIT)) BlockTimers.cancel(server, pos);
                 else {
                     BlockTimers.start(server, pos, this, ModBlocks.LIGHT_TICKS);

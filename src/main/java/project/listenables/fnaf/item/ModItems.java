@@ -22,6 +22,28 @@ public class ModItems {
 
     public static final Item HAND_TRUCK = registerItem("hand_truck", HandTruckItem::new);
 
+    public static final List<Item> SLICES = List.of(
+            registerItem("slice_of_cheese_pizza", p -> new Item(p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()))),
+            registerItem("slice_of_pepperoni_pizza", p -> new Item(p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()))),
+            registerItem("slice_of_extra_pepperoni_pizza", p -> new Item(p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()))),
+            registerItem("slice_of_3meats_pizza", p -> new Item(p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()))));
+
+    // This order matches Power.Mode and the sneak-use cycle.
+    public static final List<Item> CONNECTORS = List.of(
+            registerItem("breaker_connector", Item::new),
+            registerItem("breaker_connector_day", Item::new),
+            registerItem("breaker_connector_night", Item::new),
+            registerItem("breaker_connector_tripped", Item::new),
+            registerItem("button_connector", Item::new));
+
+    public static final List<Item> POSTERS = List.of(
+            registerItem("celebrate_poster", p -> new PosterItem(p, "celebrate_poster")),
+            registerItem("employee_poster", p -> new PosterItem(p, "employee_poster")),
+            registerItem("caution_poster", p -> new PosterItem(p, "caution_poster")));
+
+    public static final List<Item> EXTRA = java.util.stream.Stream.of(SLICES, CONNECTORS, POSTERS)
+            .flatMap(List::stream).toList();
+
     private static Item.Properties withLore(String name, Item.Properties properties) {
         if (!name.equals("hand_truck")) return properties;
         String prefix = "item.listenables_fnaf." + name + ".lore.";

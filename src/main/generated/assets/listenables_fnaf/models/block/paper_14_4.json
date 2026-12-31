@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            8,
+            4,
+            4,
+            8
+          ]
+        }
+      },
+      "from": [
+        0.15,
+        9.45,
+        0.4
+      ],
+      "rotation": {
+        "origin": [
+          0.15,
+          12.45,
+          3.4
+        ],
+        "x": 12,
+        "y": 0,
+        "z": 0
+      },
+      "to": [
+        0.15,
+        15.45,
+        6.4
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "rotation": 0,
+          "texture": "#all",
+          "uv": [
+            12,
+            0,
+            8,
+            4
+          ]
+        }
+      },
+      "from": [
+        0.3,
+        8.15,
+        2.15
+      ],
+      "rotation": {
+        "origin": [
+          0.3,
+          11.15,
+          5.15
+        ],
+        "x": -19,
+        "y": 0,
+        "z": 0
+      },
+      "to": [
+        0.3,
+        14.15,
+        8.15
+      ]
+    }
+  ],
+  "textures": {
+    "all": "listenables_fnaf:block/paper_atlas_4",
+    "particle": "listenables_fnaf:block/paper_atlas_4"
+  }
+}

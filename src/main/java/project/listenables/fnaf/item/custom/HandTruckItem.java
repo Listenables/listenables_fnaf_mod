@@ -33,7 +33,7 @@ public class HandTruckItem extends Item {
                                         StringArgumentType.getString(ctx, "name"))))));
     }
 
-    private static int moveNearest(ServerPlayer player, String name) {
+    public static int moveNearest(ServerPlayer player, String name) {
         if (!player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)
                 && !player.entityTags().contains("fnaf_admin")) return 0;
         AnimatronicEntity nearest = null;
@@ -104,6 +104,12 @@ public class HandTruckItem extends Item {
             return InteractionResult.CONSUME;
         }
 
+        if (player.isShiftKeyDown() && animatronic.getType()==project.listenables.fnaf.entity.ModEntities.FREDDYFAZBEAR) {
+            animatronic.blackoutSpot=player.blockPosition();
+            SELECTED.remove(player.getUUID());
+            player.sendSystemMessage(Component.literal("Blackout position set"));
+            return InteractionResult.SUCCESS;
+        }
         if (!animatronic.relocateStage(player)) {
             player.sendSystemMessage(Component.translatable("message.listenables_fnaf.stage.no_floor"));
             return InteractionResult.CONSUME;

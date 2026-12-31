@@ -20,6 +20,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        ModItems.EXTRA.forEach(item -> itemModelGenerators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
         itemModelGenerators.generateFlatItem(ModItems.HAND_TRUCK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BONNIETHERABBIT_SPAWNEGG, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.PROTOTYPEBONNIE_SPAWNEGG, ModelTemplates.FLAT_ITEM);

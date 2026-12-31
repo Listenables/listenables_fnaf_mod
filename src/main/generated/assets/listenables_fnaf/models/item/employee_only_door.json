@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "listenables_fnaf:item/employee_only_door"
+  }
+}

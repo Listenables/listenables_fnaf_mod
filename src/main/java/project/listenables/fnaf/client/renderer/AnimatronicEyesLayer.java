@@ -21,7 +21,8 @@ final class AnimatronicEyesLayer<T extends AnimatronicEntity, R extends GeoRende
 
     @Override
     public void addRenderData(T entity, Void relatedObject, R state, float partialTick) {
-        state.addGeckolibData(GLOWING_EYES, entity instanceof WitheredBonnieEntity || entity.isChasing());
+        state.addGeckolibData(GLOWING_EYES, entity instanceof WitheredBonnieEntity
+                        ? project.listenables.fnaf.WorldSettings.night(entity.level()) : entity.scene()==0 && entity.isChasing());
     }
 
     @Override

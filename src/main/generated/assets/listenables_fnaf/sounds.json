@@ -44,6 +44,18 @@
     ],
     "subtitle": "subtitle.animatronic_fnaf2.jumpscare"
   },
+  "listenables.breaker.power_off": {
+    "sounds": [
+      "listenables_fnaf:breaker_power_off"
+    ],
+    "subtitle": "subtitle.breaker.power_off"
+  },
+  "listenables.breaker.power_on": {
+    "sounds": [
+      "listenables_fnaf:breaker_power_on"
+    ],
+    "subtitle": "subtitle.breaker.power_on"
+  },
   "listenables.buttons.disabled": {
     "sounds": [
       "listenables_fnaf:blocks/buttons_disabled"
@@ -122,5 +134,95 @@
       "listenables_fnaf:blocks/security_door"
     ],
     "subtitle": "subtitle.security_door.move"
+  },
+  "listenables.voice.0_0": {
+    "sounds": [
+      "listenables_fnaf:voice_0_0"
+    ],
+    "subtitle": "subtitle.voice.0_0"
+  },
+  "listenables.voice.0_1": {
+    "sounds": [
+      "listenables_fnaf:voice_0_1"
+    ],
+    "subtitle": "subtitle.voice.0_1"
+  },
+  "listenables.voice.0_2": {
+    "sounds": [
+      "listenables_fnaf:voice_0_2"
+    ],
+    "subtitle": "subtitle.voice.0_2"
+  },
+  "listenables.voice.0_3": {
+    "sounds": [
+      "listenables_fnaf:voice_0_3"
+    ],
+    "subtitle": "subtitle.voice.0_3"
+  },
+  "listenables.voice.0_4": {
+    "sounds": [
+      "listenables_fnaf:voice_0_4"
+    ],
+    "subtitle": "subtitle.voice.0_4"
+  },
+  "listenables.voice.1_0": {
+    "sounds": [
+      "listenables_fnaf:voice_1_0"
+    ],
+    "subtitle": "subtitle.voice.1_0"
+  },
+  "listenables.voice.1_1": {
+    "sounds": [
+      "listenables_fnaf:voice_1_1"
+    ],
+    "subtitle": "subtitle.voice.1_1"
+  },
+  "listenables.voice.1_2": {
+    "sounds": [
+      "listenables_fnaf:voice_1_2"
+    ],
+    "subtitle": "subtitle.voice.1_2"
+  },
+  "listenables.voice.1_3": {
+    "sounds": [
+      "listenables_fnaf:voice_1_3"
+    ],
+    "subtitle": "subtitle.voice.1_3"
+  },
+  "listenables.voice.1_4": {
+    "sounds": [
+      "listenables_fnaf:voice_1_4"
+    ],
+    "subtitle": "subtitle.voice.1_4"
+  },
+  "listenables.voice.2_0": {
+    "sounds": [
+      "listenables_fnaf:voice_2_0"
+    ],
+    "subtitle": "subtitle.voice.2_0"
+  },
+  "listenables.voice.2_1": {
+    "sounds": [
+      "listenables_fnaf:voice_2_1"
+    ],
+    "subtitle": "subtitle.voice.2_1"
+  },
+  "listenables.voice.2_2": {
+    "sounds": [
+      "listenables_fnaf:voice_2_2"
+    ],
+    "subtitle": "subtitle.voice.2_2"
+  },
+  "listenables.voice.2_3": {
+    "sounds": [
+      "listenables_fnaf:voice_2_3"
+    ],
+    "subtitle": "subtitle.voice.2_3"
+  },
+  "listenables.voice.2_4": {
+    "sounds": [
+      "listenables_fnaf:voice_2_4"
+    ],
+    "subtitle": "subtitle.voice.2_4"
   }
 }

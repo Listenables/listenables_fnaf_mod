@@ -33,7 +33,7 @@ public class FoxyThePirateEntity extends AnimatronicEntity {
     protected SoundEvent getChaseSound() { return ModSounds.FOXY_RUN; }
 
     @Override
-    protected int getChaseSoundInterval() { return 35; } // 1 second, matching the trimmed clip
+    protected int getChaseSoundInterval() { return project.listenables.fnaf.WorldSettings.NumberRule.FOXY_COOLDOWN.get(level()) * 20; }
 
     @Override
     protected SoundEvent getAnimatronicDeathSound() { return ModSounds.DEATH; }
