@@ -122,14 +122,15 @@ public final class ModBlockProvider implements DataProvider {
         var item = new JsonObject();
         item.addProperty("type", "minecraft:item");
         item.addProperty("name", key);
-        if (slab) item.add("modifier", GSON.toJsonTree(List.of(
-                Map.of("type", "minecraft:set_count", "count", 2, "condition",
-                        Map.of("type", "minecraft:match_block", "blocks", key, "state", Map.of("type", "double"))),
-                Map.of("type", "minecraft:explosion_decay"))));
+        if (slab) item.add("functions", GSON.toJsonTree(List.of(
+                Map.of("function", "minecraft:set_count", "count", 2, "conditions", List.of(
+                        Map.of("condition", "minecraft:block_state_property", "block", key,
+                                "properties", Map.of("type", "double")))),
+                Map.of("function", "minecraft:explosion_decay"))));
         var pool = new JsonObject();
         pool.addProperty("rolls", 1);
         pool.add("entries", GSON.toJsonTree(List.of(item)));
-        if (!slab) pool.add("condition", GSON.toJsonTree(Map.of("type", "minecraft:survives_explosion")));
+        if (!slab) pool.add("conditions", GSON.toJsonTree(List.of(Map.of("condition", "minecraft:survives_explosion"))));
         emit("data/" + MOD_ID + "/loot_table/blocks/" + id, Map.of("type", "minecraft:block", "pools", List.of(pool)));
     }
 

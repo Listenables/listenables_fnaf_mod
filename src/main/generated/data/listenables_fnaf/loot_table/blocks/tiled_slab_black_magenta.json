@@ -5,20 +5,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "listenables_fnaf:tiled_slab_black_magenta",
-                "state": {
-                  "type": "double"
+              "conditions": [
+                {
+                  "block": "listenables_fnaf:tiled_slab_black_magenta",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "type": "double"
+                  }
                 }
-              },
-              "count": 2
+              ],
+              "count": 2,
+              "function": "minecraft:set_count"
             },
             {
-              "type": "minecraft:explosion_decay"
+              "function": "minecraft:explosion_decay"
             }
           ],
           "name": "listenables_fnaf:tiled_slab_black_magenta"

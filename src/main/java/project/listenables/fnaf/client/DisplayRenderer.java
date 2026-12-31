@@ -75,8 +75,8 @@ final class DisplayRenderer implements BlockEntityRenderer<DisplayData, DisplayR
     @Override public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(.5f+state.x/16f,.5f,.5f+state.z/16f);
-        pose.rotate(Axis.YP.rotationDegrees(-22.5f * state.angle));
-        if (state.tilt!=0) pose.rotate(Axis.ZP.rotationDegrees(22.5f * state.tilt));
+        pose.mulPose(Axis.YP.rotationDegrees(-22.5f * state.angle));
+        if (state.tilt!=0) pose.mulPose(Axis.ZP.rotationDegrees(22.5f * state.tilt));
         if (!state.plush.isEmpty()) {
             pose.translate(-.5f, -.5f, -.5f);
             collector.submitBlockModel(pose, Sheets.cutoutBlockItemSheet(), state.plush,
@@ -90,9 +90,9 @@ final class DisplayRenderer implements BlockEntityRenderer<DisplayData, DisplayR
                 float scale = .4f;
                 double bottom = Double.isFinite(bounds.minZ) ? bounds.minZ : 0;
                 pose.translate(0, -7.0 / 16 + .001 - bottom * scale, 0);
-                pose.rotate(Axis.XP.rotationDegrees(-90));
+                pose.mulPose(Axis.XP.rotationDegrees(-90));
                 pose.scale(scale, scale, scale);
-            } else if (part.turn!=0) pose.rotate(Axis.YP.rotationDegrees(-part.turn));
+            } else if (part.turn!=0) pose.mulPose(Axis.YP.rotationDegrees(-part.turn));
             part.item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
